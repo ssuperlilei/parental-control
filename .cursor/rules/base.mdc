@@ -1,0 +1,58 @@
+---
+alwaysApply: true
+---
+
+# 家长控制系统 — 项目规范
+
+## 项目概述
+
+本项目是一个家长控制系统，分为：
+
+- `android/`：Android 监控 App（Kotlin）
+- `backend/`：Node.js 后端服务（Express + TypeScript）
+- `web/`：家长控制台（Vue 3 + TypeScript + Vite）
+
+## 技术栈规范
+
+- Vue 3 Composition API（禁止使用 Options API）
+- TypeScript 严格模式（strict: true）
+- Pinia 状态管理（禁止 Vuex）
+- Vue Router 4
+- Axios 封装统一请求层
+- Element Plus 组件库
+- ECharts 图表
+
+## 代码规范
+
+- 所有注释、commit message、变量名使用英文
+- 组件文件名使用 PascalCase
+- composable 文件名使用 use 前缀，如 useDeviceStatus.ts
+- API 调用统一放在 src/api/ 目录
+- 类型定义统一放在 src/types/ 目录
+- 禁止使用 any，必须定义明确类型
+- 每个组件不超过 300 行，超出则拆分
+
+## 目录结构
+
+web/
+├── src/
+│ ├── api/ # 接口层
+│ ├── components/ # 公共组件
+│ ├── composables/ # 组合式函数
+│ ├── layouts/ # 布局组件
+│ ├── pages/ # 页面组件
+│ ├── router/ # 路由配置
+│ ├── stores/ # Pinia store
+│ ├── types/ # TypeScript 类型
+│ └── utils/ # 工具函数
+
+## 安全规范
+
+- 所有 API 请求必须携带 JWT token
+- 敏感数据展示时需要脱敏处理
+- 图片/截图上传走 OSS 签名 URL
+- WebSocket 连接需要鉴权
+
+## 注意
+
+注意不要读取node_module目录

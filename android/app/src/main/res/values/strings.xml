@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Parental Control</string>
+    <string name="accessibility_service_label">Parental Control Monitor</string>
+    <string name="setup_activity_label">家长监护 — 设备设置</string>
+</resources>

@@ -1,0 +1,37 @@
+---
+globs: android/**
+alwaysApply: true
+---
+
+# Android 端规范
+
+## 技术栈
+
+- 语言：Kotlin（禁止 Java）
+- 最低 SDK：API 26 (Android 8.0)
+- 架构：MVVM + Repository 模式
+- 依赖注入：Hilt
+- 异步：Kotlin Coroutines + Flow
+- 网络：Retrofit2 + OkHttp3
+- 本地存储：Room + DataStore
+- 序列化：Gson
+
+## 代码规范
+
+- 所有注释和变量名使用英文
+- Service 类必须处理 START_STICKY 保活
+- 所有权限申请必须有降级处理（用户拒绝时不崩溃）
+- 上报数据先存 Room，再批量上传，上传成功后删除本地记录
+- 禁止在主线程做任何 IO 操作
+
+## 目录结构
+
+android/app/src/main/java/com/parentalcontrol/
+├── data/
+│ ├── api/ # Retrofit 接口
+│ ├── db/ # Room 数据库
+│ ├── model/ # 数据模型
+│ └── repository/ # Repository 层
+├── di/ # Hilt 依赖注入模块
+├── service/ # 后台服务
+└── ui/ # 安装引导 Activity
